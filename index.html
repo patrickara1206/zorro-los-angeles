@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="description" content="The Secret of Los Angeles: uma aventura de Zorro em pixel art.">
+  <title>The Secret of Los Angeles · A Zorro Adventure</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#game">Ir para o jogo</a>
+  <main class="shell">
+    <header class="masthead"><a class="brand" href="#title">Z<span>LOS ANGELES · 1820</span></a><div class="toolbar"><button id="sound-button" type="button" aria-pressed="false">♪ Ativar som</button><button id="settings-button" type="button">Opções</button></div></header>
+    <section id="title" class="title-screen" aria-labelledby="game-title">
+      <p class="eyebrow">MÁSCARAS, MISTÉRIOS E PÉSSIMAS DESCULPAS</p>
+      <div class="title-mark" aria-hidden="true">Z</div>
+      <h1 id="game-title">The Secret of<br><em>Los Angeles</em></h1>
+      <p class="subtitle">A Zorro Adventure</p>
+      <p class="intro">Explore a Califórnia colonial, investigue conspirações<br>e transforme boas respostas em uma espada afiada.</p>
+      <div class="title-actions"><button id="new-game" class="primary" disabled>Nova aventura</button><button id="continue-game" disabled>Continuar</button></div>
+      <p id="boot-status" role="status">Carregando a aventura…</p>
+      <details class="instructions"><summary>Como jogar</summary><p>Escolha um verbo e depois uma pessoa ou objeto. Para combinar, selecione um item e depois o alvo. O mapa permite viajar entre locais descobertos. Bernardo oferece pistas em mímica. Você pode repetir duelos sem perder o progresso.</p><p>Mouse: aponte e clique. Celular: toque nos controles. Teclado: Tab percorre os botões; Enter ou Espaço confirma. Os objetos da cena também aparecem em botões abaixo do cenário.</p></details>
+    </section>
+    <section id="game" class="game-screen" aria-label="Aventura" hidden>
+      <div class="scene-header"><div><span id="act-label" class="eyebrow"></span><h2 id="location-name"></h2></div><span id="identity-badge" class="badge">Don Diego</span></div>
+      <div class="stage"><canvas id="scene" width="640" height="360" aria-label="Cenário da aventura: toque no chão para caminhar; use também os botões de pessoas e objetos"></canvas><div id="scene-tooltip" class="scene-tooltip" hidden></div><div id="chapter-banner" class="chapter-banner" hidden></div></div>
+      <div class="explore-bar"><span>Toque no chão para caminhar · selecione um verbo para interagir</span><button id="briefing-button">Missão atual</button><button id="fullscreen-button">Tela cheia</button></div>
+      <nav id="scene-targets" class="scene-targets" aria-label="Pessoas, objetos e saídas"></nav>
+      <section id="dialogue" class="dialogue" aria-label="Diálogo"><canvas id="portrait" width="96" height="96" aria-label="Retrato do interlocutor"></canvas><div class="dialogue-body"><h3 id="speaker-name"></h3><p id="dialogue-text" aria-live="polite"></p><div id="dialogue-choices" class="choices"></div></div></section>
+      <p id="action-line" class="action-line" aria-live="polite">Escolha uma ação.</p>
+      <div class="scumm-controls"><nav id="verbs" class="verbs" aria-label="Verbos"></nav><section class="inventory-panel" aria-labelledby="inventory-heading"><h3 id="inventory-heading">Inventário</h3><nav id="inventory" class="inventory" aria-label="Itens"></nav></section></div>
+      <footer class="game-footer"><p id="objective"></p><div class="toolbar"><button id="map-button">Mapa</button><button id="journal-button">Diário</button><button id="hint-button">Bernardo: dica</button><button id="menu-button">Menu</button></div><span id="save-status" role="status"></span></footer>
+    </section>
+    <section id="victory" class="victory-screen" hidden aria-labelledby="victory-heading"><p class="eyebrow">FIN · A JUSTIÇA TEM MUITOS ROSTOS</p><div class="title-mark" aria-hidden="true">Z</div><h2 id="victory-heading">A lenda continua.</h2><p id="victory-text"></p><dl id="victory-stats"></dl><button id="victory-menu" class="primary">Voltar ao início</button></section>
+    <p class="credits">Adaptação independente de fã. Arte procedural, diálogos e música originais. Sem afiliação com Disney ou Lucasfilm.</p>
+  </main>
+  <dialog id="settings-dialog"><form method="dialog"><header class="modal-header"><h2>Opções</h2><button aria-label="Fechar opções">×</button></header><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="35"><label class="check"><input id="music-enabled" type="checkbox" checked> Música</label><label class="check"><input id="effects-enabled" type="checkbox" checked> Efeitos sonoros</label><label class="check"><input id="motion-reduced" type="checkbox"> Reduzir animações</label><p id="audio-status" role="status">O som começa após uma ação sua.</p><button class="primary">Concluir</button></form></dialog>
+  <dialog id="map-dialog"><header class="modal-header"><h2>Mapa da Alta Califórnia</h2><button data-close="map-dialog" aria-label="Fechar mapa">×</button></header><div id="map-destinations" class="map-grid"></div></dialog>
+  <dialog id="journal-dialog"><header class="modal-header"><h2>O diário de Diego</h2><button data-close="journal-dialog" aria-label="Fechar diário">×</button></header><div id="journal-content"></div></dialog>
+  <dialog id="duel-dialog" aria-labelledby="duel-heading"><h2 id="duel-heading">Duelo de engenho e espada</h2><canvas id="duel-scene" width="480" height="180" aria-label="Duelo"></canvas><p id="duel-score"></p><blockquote id="duel-insult"></blockquote><nav id="duel-answers" class="choices" aria-label="Respostas"></nav><p id="duel-feedback" aria-live="polite"></p><button id="duel-retreat">Recuar e tentar depois</button></dialog>
+  <noscript><p class="error">Ative JavaScript no navegador para executar a aventura.</p></noscript>
+  <script>
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.close).close()));
+    document.getElementById('settings-button').addEventListener('click', () => document.getElementById('settings-dialog').showModal());
+    document.getElementById('motion-reduced').addEventListener('change', event => document.documentElement.classList.toggle('reduced-motion', event.target.checked));
+    window.addEventListener('DOMContentLoaded', async () => {
+      for (const file of ['story_data.js', 'visual.js', 'engine.js']) {
+        try {
+          await new Promise((resolve, reject) => { const script = document.createElement('script'); script.src = file; script.onload = resolve; script.onerror = reject; document.body.append(script); });
+        } catch {
+          document.getElementById('boot-status').textContent = 'Não foi possível carregar ' + file + '. Extraia todos os arquivos do ZIP na mesma pasta e recarregue a página.';
+          return;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
