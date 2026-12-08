@@ -241,7 +241,7 @@
       <div class="menu-copy">
         <p class="place">Los Ángeles · Califórnia</p>
         <h2 id="game-title">Zorro</h2>
-        <p class="story-intro">As provisões do povo desapareceram. Três duelos separam Zorro do homem que deu a ordem.</p>
+        <p class="story-intro">Diego regressa da Espanha e encontra Los Ángeles sob o comando de Monastário. Reviva histórias da série de 1957 em duelos de capa e espada.</p>
         <div class="fields">
           <label>Modo<select id="mode">
             <option value="story">História</option>
@@ -255,6 +255,7 @@
         </div>
         <button class="primary" id="start">Jogar</button>
         <p id="chapter" role="status"></p>
+        <details><summary>Sobre a campanha</summary><p>Capítulos selecionados das duas temporadas e de um especial. Os resumos acompanham as tramas da série; os combates e os confrontos livres são adaptações para o jogo.</p><p><a href="https://www.disneyplus.com/browse/entity-cda7976a-008d-418d-ac14-fab2465b8b9c">Referência dos episódios</a></p></details>
       </div>
     </section>
 
@@ -472,8 +473,9 @@ window.ZorroSprites = (() => {
 
   // Coordinates are local to the duelist, with the origin at the planted foot.
   function draw(c,options={}) {
-    const {kind='zorro',x=0,y=0,height=180,time=0,facing=1,walk=false,pose={}}=options;
-    const suit=costumes[kind]||costumes.zorro;
+    const {kind='zorro',x=0,y=0,height=180,time=0,facing=1,walk=false,pose={},coat}=options;
+    const base=costumes[kind]||costumes.zorro;
+    const suit=coat?{...base,coat}:base;
     const scale=height/180, swing=walk?Math.sin(time/96):0;
     const low=pose.low||0, lean=pose.lean||0, shift=pose.shift||0;
     const breath=Math.sin(time/350)*.8;
@@ -500,16 +502,57 @@ window.ZorroSprites = (() => {
 
 const roster=[
  ['zorro','Zorro','Laço da Sombra',4.8,100,1.10],
- ['garcia','Sargento Valverde','Marcha de Ferro',3.35,112,1.07],
- ['elena','Inés del Alba','Passo de Navalha',5.05,96,.98],
- ['officer','Comandante Santillán','Ordem de Cerco',4.1,108,1.13]
+ ['garcia','Sargento García','Marcha da Guarnição',3.35,112,1.07],
+ ['elena','Elena Torres','Resposta Veloz',5.05,96,.98],
+ ['officer','Capitão Monastário','Ordem de Cerco',4.1,108,1.13],
+ ...[
+  ['bernardo','Bernardo','Passo Silencioso','elena',5.3,92,.96,'#82664c'],
+  ['diego','Don Diego de la Vega','Finta do Fidalgo','elena',4.7,101,1.08,'#4f718a'],
+  ['alejandro','Don Alejandro de la Vega','Guarda Veterana','garcia',3.6,113,1.12,'#72584a'],
+  ['reyes','Cabo Reyes','Patrulha','officer',4,99,1.02,'#456885'],
+  ['torres','Don Nacho Torres','Corte do Fidalgo','garcia',3.75,108,1.09,'#62725a'],
+  ['luisa','Doña Luisa Torres','Contra-ataque','elena',4.2,104,1.04,'#825c78'],
+  ['felipe','Padre Felipe','Passo da Missão','garcia',3.25,112,1.01,'#6e5351'],
+  ['pina','Licenciado Piña','Embuste','elena',4.45,95,1.07,'#5e5676'],
+  ['martinez','Carlos Martínez','Máscara Falsa','zorro',4.55,100,1.06,'#4e4654'],
+  ['galindo','Magistrado Carlos Galindo','Sentença','garcia',3.5,109,1.15,'#4e5658'],
+  ['varga','José Sebastián de Varga, a Águia','Asas da Águia','officer',4.4,111,1.14,'#6a4d75'],
+  ['anna','Anna Maria Verdugo','Passo de Monterey','elena',4.9,97,.99,'#416b68'],
+  ['gregorio','Don Gregorio Verdugo','Defesa de Monterey','garcia',3.55,110,1.06,'#745243'],
+  ['pablo','Pablo','Emboscada','elena',4.6,98,1.02,'#5e6550'],
+  ['rico','Luis Rico','Ordem dos Especiales','officer',4,107,1.15,'#53634a'],
+  ['joaquin','Joaquín Castañeda','Investida Rebelde','elena',4.9,101,1.04,'#8a5948'],
+  ['ricardo','Ricardo del Amo','Desafio de Monterey','elena',5.1,97,1.05,'#53698b'],
+  ['estevan','Don Estevan de la Cruz','Finta do Tio','garcia',3.8,109,1.07,'#89664b'],
+  ['margarita','Margarita Cotazar','Esquiva Elegante','elena',4.7,98,.98,'#79618c'],
+  ['anita','Anita Cabrillo','Passo de Cádiz','elena',4.85,95,.97,'#9a5562'],
+  ['carlos','Don Carlos Fernández','Desafio do Fidalgo','officer',4.25,105,1.09,'#996046'],
+  ['joe','Joe Crane','Investida da Montanha','garcia',3.3,120,1.12,'#635b49'],
+  ['cuchillo','El Cuchillo','Corte do Bandido','elena',4.65,103,1.12,'#8c633e'],
+  ['constancia','Constancia de la Torre','Passo da Hacienda','elena',4.5,100,1.01,'#507884']
+ ].map(([id,name,move,style,speed,life,reach,color])=>[id,name,move,speed,life,reach,style,color])
 ];
-const arenas=[['sunset','Praça ao pôr do sol'],['roofs','Telhados sob a lua'],['storm','Fortaleza durante a tempestade']];
-const story=[
- [1,0,'Valverde guarda a ordem que confiscou as carroças da praça. “Pode ver o selo”, diz o sargento, “assim que eu acabar de ganhar.”','Valverde alisa o mandado. “Assinado pelo alcalde.” Zorro vira a folha. “De cabeça para baixo, sargento?” O selo falso traz a andorinha de Inés, a mensageira dos telhados.'],
- [2,1,'Inés aguarda sob a lua. Carrega o registro das carroças e exige uma prova de que o mascarado consegue enfrentar Santillán.','Inés baixa a espada. “Eu disse que entregava as cartas. Nunca disse a quem.” No registro, cada carroça termina no pátio da fortaleza. A última leva parte antes da alvorada.'],
- [3,2,'Santillán fecha o portão antes que a prova chegue ao povo. “Quem acreditará num homem sem rosto?” Do lado de fora, a praça inteira espera.','A espada do comandante cai. No portão fica um Z, e no registro a assinatura de Santillán. Quando as carroças voltam à praça, Valverde insiste que tudo fazia parte da inspeção.']
+const arenas=[['sunset','Praça de Los Ángeles'],['roofs','Telhados ao luar'],['storm','Pátio da guarnição']];
+const seriesScenes=[
+ ['garcia',0,'T1 · E1','A chegada de Diego','Diego volta da Espanha e encontra Don Nacho Torres preso por Monastário. Bernardo ajuda a preservar seu disfarce.','A fuga de Torres dá ao novo mascarado seu primeiro desafio público.'],
+ ['officer',1,'T1 · E2–4','O segredo da missão','Monastário investiga a identidade de Zorro e pressiona a missão onde Torres se esconde.','Diego usa a história de uma assombração para tirar Torres do alcance da patrulha.'],
+ ['pina',2,'T1 · E5–8','A família Torres','Elena e Doña Luisa viram isca para Zorro. Don Alejandro e outros fidalgos tentam ajudá-las.','Diego acaba escondendo o próprio pai diante da perseguição de Monastário.'],
+ ['reyes',0,'T1 · E9–10','O julgamento','Monastário tenta impedir a chegada do juiz e usa uma falsa demissão para se aproximar do mascarado.','O julgamento e os ardis da guarnição deixam o capitão cada vez mais exposto.'],
+ ['martinez',1,'T1 · E11–12','O falso Zorro','Monastário tenta destruir a reputação de Zorro com um impostor. Martínez aceita participar de um plano contra a missão.','O impostor põe em risco o bom nome do mascarado e o segredo de Diego.'],
+ ['officer',2,'T1 · E13','A queda de Monastário','Na visita do vice-rei, Monastário tenta demonstrar que Diego é Zorro.','O plano se volta contra o capitão e encerra seu comando.'],
+ ['galindo',0,'T1 · E14–26','Os agentes da Águia','Após a queda de Monastário, Diego investiga novos crimes. As intrigas de Galindo apontam para uma conspiração maior.','O magistrado é apenas uma peça. A autoridade por trás da conspiração é conhecida como a Águia.'],
+ ['varga',2,'T1 · E27–39','A Águia','José Sebastián de Varga quer tomar o controle da Califórnia. Sua conspiração chega à casa dos de la Vega.','Zorro enfrenta a conspiração em Los Ángeles e põe fim aos planos da Águia.'],
+ ['pablo',1,'T2 · E1–5','Os roubos de Monterey','Em Monterey, Diego investiga roubos e se aproxima de Anna Maria Verdugo. Pablo ameaça a vida do pai dela.','O resgate de Gregorio expõe a ameaça que rondava os investimentos em Monterey.'],
+ ['rico',2,'T2 · E6–8','Os Especiales','A violência dos homens de Luis Rico provoca a revolta de Joaquín. Diego tenta negociar uma trégua.','A trégua fracassa, e o ataque contra o governador põe à prova os esforços de Diego.'],
+ ['joaquin',0,'T2 · E8–9','A trégua rompida','Diego procura evitar novos confrontos entre Joaquín e o governador.','O confronto jogável representa a tensão depois que a trégua fracassa.'],
+ ['ricardo',0,'T2 · E10–13','O desafio de Ricardo','Ricardo disputa a atenção de Anna Maria. Uma brincadeira contra Zorro sai do controle e a rivalidade culmina num duelo.','O governador oferece anistia em troca de o mascarado revelar o rosto.'],
+ ['estevan',0,'T2 · E16–19','O tio de Diego','Estevan visita os de la Vega, captura Tornado para uma corrida e corteja Margarita de olho em sua fortuna.','Zorro intervém para proteger Margarita e os interesses da família.'],
+ ['carlos',1,'T2 · E21–24','Anita e o forasteiro','Anita Cabrillo chega à Califórnia em busca do pai. Em outra história, o forasteiro Joe Crane enfrenta a arrogância de Don Carlos.','A busca de Anita deixa novas pistas sobre seu pai. Joe também encontra em Zorro um aliado inesperado.'],
+ ['cuchillo',2,'Especial de 1960','El Bandido','A chegada de El Cuchillo ameaça o povoado e envolve os de la Vega nas consequências da passagem de seus homens.','O conflito com Cuchillo atravessa o episódio seguinte, em que Zorro volta a enfrentar o bandido.']
 ];
+const story=seriesScenes.map(([rival,arena,episode,title,intro,ending])=>[
+ roster.findIndex(([id])=>id===rival),arena,episode+' · '+title+' — '+intro,ending
+]);
 const actions=['left','right','up','down','light','heavy','guard','special','dodge'];
 const labels=['Esquerda','Direita','Pular','Agachar','Rápido','Forte','Defesa','Especial','Esquiva'];
 const defaults=[
@@ -676,7 +719,7 @@ const DuelRenderer = (() => {
       stroke(c,'#c68450',4,pose.finishLine);
       stroke(c,'#ffdba1',1.8,pose.finishLine);
     }
-    ZorroSprites.draw(c,{kind,height:180,time,walk:p.walk&&!fight.finish,pose});
+    ZorroSprites.draw(c,{kind:p.r[6]||kind,coat:p.r[7],height:180,time,walk:p.walk&&!fight.finish,pose});
     if (pose.whip) lash(c,pose);
     else blade(c,pose,kind,p.inputs.guard);
     c.restore();
@@ -770,8 +813,9 @@ function draw(now) {
 'use strict';
 const $=id=>document.getElementById(id);
 const root=document.querySelector('main'), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
-const key='zorro-duelos-conspiracao-v1';
-function read(s,fallback){try{return JSON.parse(localStorage.getItem(key+s))??fallback}catch{return fallback}}
+const key='zorro-duelos-serie-1957-v1';
+const oldKey='zorro-duelos-conspiracao-v1';
+function read(s,fallback){try{return JSON.parse(localStorage.getItem(key+s)??(s?localStorage.getItem(oldKey+s):null))??fallback}catch{return fallback}}
 function save(s,value){try{localStorage.setItem(key+s,JSON.stringify(value));return true}catch{return false}}
 let progress=read('',0);
 if(!Number.isInteger(progress)||progress<0||progress>story.length)progress=0;
@@ -931,7 +975,7 @@ function cpu(p,op){
  const period=8;
  if(!fight.plan||fight.elapsed%period===0){
   const near=seen.dist<128, beat=Math.floor(fight.elapsed/period)%12;
-  const style=p.r[0], aggressive=style==='officer'&&p.hp<p.r[4]*.48;
+  const style=p.r[6]||p.r[0], aggressive=style==='officer'&&p.hp<p.r[4]*.48;
   let action=seen.dist>100?seen.forward:'';
   if(near){
    if(style==='garcia'&&(seen.windup||beat===2||beat===3))action='guard';
@@ -973,7 +1017,7 @@ function move(p,op,command){
    const name=p.buffer?.name;
    if(name&&(name!=='special'||p.energy>=50||fight.mode==='train')){
     p.buffer=null;
-    const spec=name==='special'?signatures[p.r[0]]:name==='heavy'&&p.linked?chain.light:attacks[name];
+    const spec=name==='special'?(signatures[p.r[0]]||signatures[p.r[6]]&&p.r[6]!=='zorro'&&signatures[p.r[6]]||attacks.special):name==='heavy'&&p.linked?chain.light:attacks[name];
     p.attack={name,t:0,facing:direction,spec,combo:spec===chain.light};
     if(name==='special')p.energy=Math.max(0,p.energy-50);
    }
