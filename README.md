@@ -1,34 +1,36 @@
-# The Secret of Los Angeles: A Zorro Adventure
+# Zorro — Duelos da Califórnia
 
-Aventura Web independente em português, inspirada no cenário da série Zorro de 1957. Adaptação livre e compacta; não recria individualmente todos os episódios.
+[Jogar no Cloudflare Pages](https://zorro-los-angeles.pages.dev/)
 
-## Jogar
-
-Abra `index.html` com todos os arquivos na mesma pasta ou publique a raiz no Cloudflare Pages. Não requer instalação de dependências nem comando de compilação.
-
-- Oito missões principais em três atos, com 24 objetivos.
-- Três missões opcionais com sete etapas extras.
-- Exploração em Canvas, caminhada, diálogos e retratos ilustrados.
-- Nove verbos, inventário, troca de identidade e mapa.
-- Duelos de insultos com 12 pares de réplicas originais.
-- Música sintetizada original e salvamento no navegador.
+Na tela inicial, escolha **História** e pressione **Jogar**. Zorro enfrenta Valverde na praça, Inés nos telhados e Santillán na fortaleza. Cada duelo exige duas vitórias. A próxima luta fica salva após cada duelo vencido. **Progresso** exporta ou importa a campanha.
 
 ## Controles
 
-Clique ou toque no chão para caminhar. Escolha um verbo e depois o alvo. Para usar ou dar algo, escolha o verbo, selecione o item e depois o alvo. Os botões abaixo do cenário também permitem interagir sem usar o Canvas. Bernardo indica a próxima ação; o diário reúne provas, réplicas e missões opcionais.
+| Ação | Jogador 1 | Jogador 2 |
+|---|---|---|
+| Mover, pular e agachar | WASD | Setas |
+| Rápido e forte | J e K | Vírgula e ponto |
+| Defesa e especial | L e I | Barra e ponto e vírgula |
+| Esquiva | U | Aspas |
 
-Use o traje da caverna para alternar Diego/Zorro. Pegue a espada e o chicote na caverna. Converse com Garcia, Reyes, Rodolfo ou Ricardo para aprender ao menos três réplicas antes dos duelos.
+Esc pausa. **Controles** permite alterar as teclas, a dificuldade, os volumes da trilha e dos efeitos e a intensidade visual. Em uma tela de toque, use o celular em paisagem e segure uma direção enquanto ataca com a outra mão. O modo **Treino** oferece a lista de golpes e quatro comportamentos para o alvo.
 
-## Cloudflare Pages
+Defenda no instante do impacto para aparar. Se o ataque rápido acertar, pressione Forte para encadear o segundo golpe. O especial de Zorro gasta 50 de energia e abre a guarda com o chicote. No treino, o especial pode ser praticado desde o início.
 
-Importe este repositório, selecione a branch `main`, preset `None`, comando `exit 0` e diretório de saída `.`. Não são necessárias variáveis de ambiente. Com a integração Git, cada push em `main` inicia um deploy de produção.
+## Rodar e publicar
 
-## Arquivos
+Abra o index.html em um navegador moderno. O arquivo inclui os cenários e todo o código. Para servir por HTTP na pasta extraída, execute **python -m http.server 8000** e abra **http://localhost:8000**. Para publicar, envie o index.html para a raiz de um site estático. O projeto atual usa a branch main do GitHub e implantação pelo Cloudflare Pages.
 
-`index.html`, `style.css`, `audio.js`, `story_data.js`, `visual.js` e `engine.js`. Sem bibliotecas externas. O salvamento fica no `localStorage` e é separado por navegador e origem.
+## Código e testes
 
-## Validação e limites
+A fonte editável está em **Zorro-Duelos-da-California-fonte.zip**. Extraia o ZIP e execute **python pack.py** após editar. O empacotador usa a biblioteca padrão de Python 3.
 
-Testes automatizados em DOM/Canvas simulados percorreram os 24 objetivos, os três duelos, a caminhada, as três missões opcionais, os sete puzzles extras, a restauração do save e a derrota sem perda de progresso. Não equivalem a uma avaliação em aparelhos físicos. Arte procedural 2D ilustrada, sem modelos fotorealistas ou dublagem.
+- **template.html** organiza menus, HUD, controles de toque e layout responsivo.
+- **combat-data.js** define o elenco, a história, os golpes e os atrasos de reação.
+- **game.js** lê os comandos, resolve os duelos em passos fixos de 1/60 de segundo e cuida de áudio e salvamentos.
+- **renderer.js** e **sprites.js** desenham os lutadores, as armas e os efeitos em Canvas 2D. A animação usa o estado do combate para sincronizar a arma e o instante de contato.
+- **assets/** contém a capa e as três arenas originais em WebP. O áudio é sintetizado por Web Audio após interação do jogador.
 
-Projeto de fã, sem afiliação com Disney ou Lucasfilm. Diálogos, arte procedural e música desta implementação são originais; a música não reproduz o tema televisivo.
+Com Node.js, execute **node test.cjs** e **node test-fairness.cjs** para conferir as regras. Os testes de navegador usam Playwright e Chromium. Instale-os com **npm install --no-save playwright** e **npx playwright install chromium**, ou configure **CHROME_PATH** para apontar para o seu Chrome. Execute **node test-browser.cjs** para jogar a campanha pelo teclado e testar a revanche, e **node test-touch.cjs** para verificar multitoque em duas resoluções de paisagem.
+
+O teste de configurações e transferência de progresso usa o mesmo navegador. Execute **node test-settings.cjs**.
