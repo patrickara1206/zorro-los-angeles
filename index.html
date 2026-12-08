@@ -442,7 +442,7 @@ for(const id of ['music','fx','flashes','shake','difficulty']){
  control.oninput=()=>{settings[id]=control.type==='checkbox'?control.checked:control.type==='range'?+control.value:control.value;save('-settings',settings);if(id==='music'||id==='fx'){enableAudio();tone(330,.15,.10*settings[id])}};
 }
 let pending=null, fight=null, paused=false, next=null, stamp=0, accumulator=0, padPause=false;
-const keys=new Set(), pointers=new Map(), images=arenas.map(([id])=>{const img=new Image();img.src=DUEL_ART[id];return img});
+const keys=new Set(), keyTaps=new Set(), touchTaps=new Set(), pointers=new Map(), images=arenas.map(([id])=>{const img=new Image();img.src=DUEL_ART[id];return img});
 document.documentElement.style.setProperty('--scene','url('+DUEL_ART.storm+')');
 const add=(select,name,value)=>select.add(new Option(name,value));
 roster.forEach((r,i)=>{add($('first'),r[1],i);add($('second'),r[1],i)});
@@ -472,10 +472,10 @@ window.addEventListener('keydown',e=>{
  bindings=bindings.map(side=>[...side]);bindings[i][j]=e.code;save('-keys',bindings);legend();controls();$('key-status').textContent='Tecla atualizada.';return}
  if(document.querySelector('dialog[open]')||!fight||e.target.closest?.('select,input'))return;
  if(e.code==='Escape'&&!e.repeat){togglePause();return}
- if(bindings.flat().includes(e.code)){e.preventDefault();keys.add(e.code)}
+ if(bindings.flat().includes(e.code)){e.preventDefault();keys.add(e.code);if(!e.repeat)keyTaps.add(e.code)}
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
-window.addEventListener('blur',()=>{keys.clear();pointers.clear()});
+window.addEventListener('blur',()=>{keys.clear();keyTaps.clear();touchTaps.clear();pointers.clear()});
 function saveInfo(){ $('save-info').textContent=progress+' de '+story.length+' duelos vencidos na história.'}
 $('saves').onclick=()=>{saveInfo();$('save-status').textContent='';$('saves-dialog').showModal()};
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({game:key,progress})],{type:'application/json'}));a.download='zorro-duelos-progresso.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
@@ -488,20 +488,20 @@ $('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!
 for(const group of [[0,2,3,1],[4,5,6,7,8]]){
  const pad=document.createElement('div');pad.className='pad';
  for(const i of group){const b=document.createElement('button');b.type='button';b.textContent=['←','→','↑','↓','Rápido','Forte','Defesa','Especial','Esquiva'][i];b.ariaLabel=labels[i];
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,actions[i])};
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,actions[i]);touchTaps.add(actions[i])};
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>pointers.delete(e.pointerId);pad.append(b)}
  $('touch').append(pad);
 }
 function fighter(index,x){return {r:roster[index],x,y:0,vy:0,hp:roster[index][4],energy:0,stun:0,guard:0,dodge:0,linked:0,attack:null,walk:false,crouch:false,inputs:{}}}
 function start(chapter){
- enableAudio();keys.clear();pointers.clear();
+ enableAudio();keys.clear();keyTaps.clear();touchTaps.clear();pointers.clear();
  const mode=$('mode').value, encounter=story[chapter];
  fight={mode,chapter,indices:mode==='story'?[0,encounter[0]]:[+$('first').value,+$('second').value],arena:mode==='story'?encounter[1]:+$('stage').value,wins:[0,0]};
  $('menu').hidden=true;$('match').hidden=false;root.classList.add('playing');$('training').hidden=mode!=='train';round();
 }
 function round(){fight.players=fight.indices.map((id,i)=>fighter(id,i?700:260));fight.time=60*60;fight.freeze=0;fight.finish=0;fight.plan=null;fight.intro=45;fight.event=null;paused=false;next=null;$('overlay').hidden=true;$('pause').textContent='Pausar';$('announce').textContent='Round '+(fight.wins[0]+fight.wins[1]+1);accumulator=0}
 $('start').onclick=()=>start(progress===story.length?0:progress);
-function goMenu(){fight=null;next=null;paused=false;keys.clear();pointers.clear();$('match').hidden=true;$('menu').hidden=false;root.classList.remove('playing');menu();$('start').focus()}
+function goMenu(){fight=null;next=null;paused=false;keys.clear();keyTaps.clear();touchTaps.clear();pointers.clear();$('match').hidden=true;$('menu').hidden=false;root.classList.remove('playing');menu();$('start').focus()}
 $('exit').onclick=goMenu;
 function show(title,detail,label,run){$('result').textContent=title;$('result-text').textContent=detail;$('advance').textContent=label;next=run;$('overlay').hidden=false}
 $('advance').onclick=()=>{if(next)next()};
@@ -513,8 +513,8 @@ function togglePause(){
 $('pause').onclick=togglePause;
 
 function input(i,pads){
- const input=Object.fromEntries(actions.map((a,j)=>[a,keys.has(bindings[i][j])]));
- if(i===0)for(const a of pointers.values())input[a]=true;
+ const input=Object.fromEntries(actions.map((a,j)=>[a,keys.has(bindings[i][j])||keyTaps.has(bindings[i][j])]));
+ if(i===0)for(const a of [...pointers.values(),...touchTaps])input[a]=true;
  const pad=pads.length===1&&fight.mode==='local'?pads[i-1]:pads[i];
  if(pad){
  const pressed=n=>Boolean(pad.buttons[n]?.pressed), [x=0,y=0]=pad.axes;
@@ -626,6 +626,7 @@ function tick(pads){
  if(fight.intro>0){fight.intro--;return}
  const [a,b]=fight.players;
  move(a,b,input(0,pads));move(b,a,fight.mode==='local'?input(1,pads):cpu(b,a,fight.time));
+ keyTaps.clear();touchTaps.clear();
  const diff=b.x-a.x;if(Math.abs(diff)<53){
   const dir=Math.sign(diff)||1;
   if(dir>0){a.x=Math.max(72,Math.min(a.x,b.x-53));b.x=Math.min(888,a.x+53);}
