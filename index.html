@@ -259,7 +259,7 @@
         </div>
         <button class="primary" id="start">Jogar</button>
         <p id="chapter" role="status"></p>
-        <details><summary>Sobre a campanha</summary><p>Capítulos selecionados das duas temporadas e de um especial. Os resumos acompanham as tramas da série; os combates e os confrontos livres são adaptações para o jogo.</p><p><a href="https://www.disneyplus.com/browse/entity-cda7976a-008d-418d-ac14-fab2465b8b9c">Referência dos episódios</a></p></details>
+        <details><summary>Sobre a campanha</summary><p>A campanha percorre os arcos da primeira e da segunda temporada, com um especial como epílogo. Vários episódios são reunidos em um capítulo. Os resumos acompanham as tramas da série; os combates e os confrontos livres são adaptações para o jogo.</p><p><a href="https://www.disneyplus.com/browse/entity-cda7976a-008d-418d-ac14-fab2465b8b9c">Referência dos episódios</a></p></details>
       </div>
     </section>
 
@@ -528,12 +528,15 @@ const roster=[
   ['rico','Luis Rico','Ordem dos Especiales','officer',4,107,1.15,'#53634a'],
   ['joaquin','Joaquín Castañeda','Investida Rebelde','elena',4.9,101,1.04,'#8a5948'],
   ['ricardo','Ricardo del Amo','Desafio de Monterey','elena',5.1,97,1.05,'#53698b'],
-  ['estevan','Don Estevan de la Cruz','Finta do Tio','garcia',3.8,109,1.07,'#89664b'],
+ ['estevan','Don Estevan de la Cruz','Finta do Tio','garcia',3.8,109,1.07,'#89664b'],
   ['margarita','Margarita Cotazar','Esquiva Elegante','elena',4.7,98,.98,'#79618c'],
   ['anita','Anita Cabrillo','Passo de Cádiz','elena',4.85,95,.97,'#9a5562'],
   ['carlos','Don Carlos Fernández','Desafio do Fidalgo','officer',4.25,105,1.09,'#996046'],
   ['joe','Joe Crane','Investida da Montanha','garcia',3.3,120,1.12,'#635b49'],
   ['cuchillo','El Cuchillo','Corte do Bandido','elena',4.65,103,1.12,'#8c633e'],
+  ['basilio','Andrés Felipe Basilio','Ordem da Coroa','officer',4,109,1.13,'#6b5063'],
+  ['arellano','Capitão Felipe Arellano','Guarda do Governador','officer',4.3,110,1.14,'#534c74'],
+  ['montez','Roberto Montez','Finta do Ladrão','elena',4.75,99,1.02,'#69594c'],
   ['constancia','Constancia de la Torre','Passo da Hacienda','elena',4.5,100,1.01,'#507884']
  ].map(([id,name,move,style,speed,life,reach,color])=>[id,name,move,speed,life,reach,style,color])
 ];
@@ -549,10 +552,17 @@ const seriesScenes=[
  ['varga',2,'T1 · E27–39','A Águia','José Sebastián de Varga quer tomar o controle da Califórnia. Sua conspiração chega à casa dos de la Vega.','Zorro enfrenta a conspiração em Los Ángeles e põe fim aos planos da Águia.'],
  ['pablo',1,'T2 · E1–5','Os roubos de Monterey','Em Monterey, Diego investiga roubos e se aproxima de Anna Maria Verdugo. Pablo ameaça a vida do pai dela.','O resgate de Gregorio expõe a ameaça que rondava os investimentos em Monterey.'],
  ['rico',2,'T2 · E6–8','Os Especiales','A violência dos homens de Luis Rico provoca a revolta de Joaquín. Diego tenta negociar uma trégua.','A trégua fracassa, e o ataque contra o governador põe à prova os esforços de Diego.'],
- ['joaquin',0,'T2 · E8–9','A trégua rompida','Diego procura evitar novos confrontos entre Joaquín e o governador.','O confronto jogável representa a tensão depois que a trégua fracassa.'],
+ ['joaquin',0,'T2 · E9','A trégua rompida','Diego procura evitar novos confrontos entre Joaquín e o governador.','O confronto jogável representa a tensão depois que a trégua fracassa.'],
  ['ricardo',0,'T2 · E10–13','O desafio de Ricardo','Ricardo disputa a atenção de Anna Maria. Uma brincadeira contra Zorro sai do controle e a rivalidade culmina num duelo.','O governador oferece anistia em troca de o mascarado revelar o rosto.'],
+ ['reyes',0,'T2 · E14–15','Os fugitivos e a caixa de ferro','Um homem ciumento tenta separar dois criados apaixonados. Em outra aventura, ladrões cobiçam o dinheiro dos impostos guardado numa caixa de ferro.','Zorro protege a caixa. O duelo representa a intervenção do mascarado nas confusões do povoado.'],
  ['estevan',0,'T2 · E16–19','O tio de Diego','Estevan visita os de la Vega, captura Tornado para uma corrida e corteja Margarita de olho em sua fortuna.','Zorro intervém para proteger Margarita e os interesses da família.'],
- ['carlos',1,'T2 · E21–24','Anita e o forasteiro','Anita Cabrillo chega à Califórnia em busca do pai. Em outra história, o forasteiro Joe Crane enfrenta a arrogância de Don Carlos.','A busca de Anita deixa novas pistas sobre seu pai. Joe também encontra em Zorro um aliado inesperado.'],
+ ['garcia',0,'T2 · E20','A disputa pela água','A seca transforma o acesso à água em motivo de disputa. Um assassinato agrava o conflito no povoado.','O duelo dramatiza a intervenção de Zorro durante a disputa.'],
+ ['anita',1,'T2 · E21–23','O pai de Anita','Anita Cabrillo chega da Espanha procurando o pai. Uma carta desaparecida e um broche ajudam a guiar a busca.','Don Alejandro encontra evidência de que o pai de Anita está na Califórnia. O confronto jogável representa a investigação.'],
+ ['carlos',1,'T2 · E24–26','O homem da montanha','O forasteiro Joe Crane entra em conflito com Don Carlos Fernández. A perseguição se estende pelas serras.','Joe recupera suas peles e parte para as montanhas com seu cão Lobo.'],
+ ['basilio',2,'T2 · E27–30','O enviado da Espanha','Andrés Felipe Basilio chega da Espanha. Usa seu cargo para ameaçar os moradores e faz de García uma isca para Zorro.','Zorro intervém quando Basilio desafia o mascarado a salvar García na praça.'],
+ ['garcia',0,'T2 · E31–32','Honra e superstições','Um conflito de honra e os apuros do sargento García voltam a agitar Los Ángeles.','As duas histórias antecedem a chegada do governador ao povoado.'],
+ ['arellano',2,'T2 · E33–36','O governador em perigo','Ferido durante uma viagem, o governador se recupera na casa dos de la Vega. Arellano assume interinamente e os Rebatos conspiram.','Zorro interfere no plano contra o governador. A disputa pelo poder chega ao fim deste arco.'],
+ ['montez',1,'T2 · E37–39','O caso das joias','Os casos de uma cartomante e de um garoto chinês antecedem o roubo das joias de Celesta Villagrana. Bernardo acaba acusado.','Diego veste a máscara para desmascarar o verdadeiro culpado, Montez. Aqui termina a segunda temporada.'],
  ['cuchillo',2,'Especial de 1960','El Bandido','A chegada de El Cuchillo ameaça o povoado e envolve os de la Vega nas consequências da passagem de seus homens.','O conflito com Cuchillo atravessa o episódio seguinte, em que Zorro volta a enfrentar o bandido.']
 ];
 const story=seriesScenes.map(([rival,arena,episode,title,intro,ending])=>[
@@ -826,11 +836,18 @@ function draw(now) {
 'use strict';
 const $=id=>document.getElementById(id);
 const root=document.querySelector('main'), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
-const key='zorro-duelos-serie-1957-v1';
+const key='zorro-duelos-serie-1957-v2';
+const previousSeriesKey='zorro-duelos-serie-1957-v1';
 const oldKey='zorro-duelos-conspiracao-v1';
-function read(s,fallback){try{return JSON.parse(localStorage.getItem(key+s)??(s?localStorage.getItem(oldKey+s):null))??fallback}catch{return fallback}}
+function read(s,fallback){try{return JSON.parse(localStorage.getItem(key+s)??(s?localStorage.getItem(previousSeriesKey+s)??localStorage.getItem(oldKey+s):null))??fallback}catch{return fallback}}
 function save(s,value){try{localStorage.setItem(key+s,JSON.stringify(value));return true}catch{return false}}
-let progress=read('',0);
+function priorProgress(){
+ try{
+  const value=JSON.parse(localStorage.getItem(previousSeriesKey));
+  return Number.isInteger(value)&&value>=0&&value<=15?Math.min(value,12):0;
+ }catch{return 0}
+}
+let progress=read('',priorProgress());
 if(!Number.isInteger(progress)||progress<0||progress>story.length)progress=0;
 let bindings=read('-keys',defaults);
 if(!Array.isArray(bindings)||bindings.length!==2||bindings.some(b=>!Array.isArray(b)||b.length!==actions.length||b.some(code=>typeof code!=='string'))) bindings=defaults;
@@ -922,8 +939,8 @@ $('saves').onclick=()=>{saveInfo();$('save-status').textContent='';$('saves-dial
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({game:key,progress})],{type:'application/json'}));a.download='zorro-duelos-progresso.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
- try{if(file.size>4096)throw Error();const record=JSON.parse(await file.text());if(record.game!==key||!Number.isInteger(record.progress)||record.progress<0||record.progress>story.length)throw Error();
- progress=Math.max(progress,record.progress);const ok=save('',progress);saveInfo();menu();$('save-status').textContent=ok?'Progresso importado.':'Progresso disponível nesta sessão.';
+ try{if(file.size>4096)throw Error();const record=JSON.parse(await file.text());if(![key,previousSeriesKey].includes(record.game)||!Number.isInteger(record.progress)||record.progress<0||record.progress>(record.game===previousSeriesKey?15:story.length))throw Error();
+ progress=Math.max(progress,record.game===previousSeriesKey?Math.min(record.progress,12):record.progress);const ok=save('',progress);saveInfo();menu();$('save-status').textContent=ok?'Progresso importado.':'Progresso disponível nesta sessão.';
  }catch{$('save-status').textContent='Selecione um arquivo de progresso deste jogo.'}
 };
 for(const group of [[0,2,3,1],[4,5,6,7,8]]){
